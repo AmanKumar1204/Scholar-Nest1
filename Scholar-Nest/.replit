@@ -1,0 +1,53 @@
+modules = ["nodejs-20", "web", "python-3.11"]
+[agent]
+expertMode = true
+integrations = ["github:1.0.0", "resend:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+NEXTAUTH_SECRET = "ZFFeg6HhyI3sqvHv80O+JCEReLq3CkX14xNTQdTkFxw="
+NEXTAUTH_URL = "https://78572807-ed04-4e9d-9086-7747b24eb65c-00-fo33buky63em.picard.replit.dev"
+NODE_ENV = "development"
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME = "degir02qb"
+CLOUDINARY_CLOUD_NAME = "degir02qb"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Next.js Dev Server"
+
+[[workflows.workflow]]
+name = "Next.js Dev Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 43833
+externalPort = 3000
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "start"]
+build = ["npm", "run", "build"]
